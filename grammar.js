@@ -8,48 +8,35 @@
 // @ts-check
 
 module.exports = grammar({
-  name: 'printf',
+  name: "printf",
 
   rules: {
-    format_string: $ => repeat(
-      choice($._text, $.format, '%%')
-    ),
+    format_string: ($) => repeat(choice($._text, $.format, "%%")),
 
-    format: $ => seq(
-      '%',
-      optional($.flags),
-      optional($.width),
-      optional($.precision),
-      choice(
-        seq(optional($.size), $.type),
-        // A bare w is a verb; as a size modifier it must have an adjacent type.
-        seq(alias('w', $.size), alias(token.immediate(prec(1, /[a-zA-Z]/)), $.type)),
-      )
-    ),
+    format: ($) =>
+      seq(
+        "%",
+        optional($.flags),
+        optional($.width),
+        optional($.precision),
+        choice(
+          seq(optional($.size), $.type),
+          // A bare w is a verb; as a size modifier it must have an adjacent type.
+          seq(alias("w", $.size), alias(token.immediate(prec(1, /[a-zA-Z]/)), $.type)),
+        ),
+      ),
 
     // TODO: restrict?
-    type: _ => choice(/[a-vx-zA-Z]/, 'w'),
+    type: (_) => choice(/[a-vx-zA-Z]/, "w"),
 
-    flags: _ => /[-#0 +'I]/,
+    flags: (_) => /[-#0 +'I]+/,
 
-    width: _ => /0?[0-9]+|\*/,
+    width: (_) => /0?[0-9]+|\*/,
 
-    precision: _ => /\.([0-9]*|\*)/,
+    precision: (_) => /\.([0-9]*|\*)/,
 
-    size: _ => token(prec(1, choice(
-      'hh',
-      'h',
-      'l',
-      'll',
-      'L',
-      'j',
-      'z',
-      't',
-      'I',
-      'I32',
-      'I64',
-    ))),
+    size: (_) => token(prec(1, choice("hh", "h", "l", "ll", "L", "j", "z", "t", "I", "I32", "I64"))),
 
-    _text: _ => prec(-1, /[^%]+/)
-  }
+    _text: (_) => prec(-1, /[^%]+/),
+  },
 });

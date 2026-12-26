@@ -4,15 +4,18 @@
       "name": "printf",
       "scope": "source.printf",
       "title": "printf format",
-      "highlights": "queries/highlights.scm"
+      "highlights": "queries/highlights.scm",
+      "path": ".",
+      "camelcase": "Printf",
+      "injection-regex": "^printf$"
     }
   ],
   "metadata": {
     "description": "printf format grammar for tree-sitter",
-    "version": "0.5.1",
-    "license": "ISC",
+    "version": "0.1.0",
+    "license": "ISC AND MIT",
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-printf"
+      "repository": "https://github.com/grammar-grove/tree-sitter-printf"
     },
     "authors": [
       {

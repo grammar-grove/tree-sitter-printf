@@ -1,30 +1,48 @@
 # tree-sitter-printf
 
-[![CI][ci]](https://github.com/tree-sitter-grammars/tree-sitter-printf/actions)
-[![discord][discord]](https://discord.gg/w7nTvsVJhm)
-[![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
-[![npm][npm]](https://www.npmjs.com/package/tree-sitter-printf)
-[![crates][crates]](https://crates.io/crates/tree-sitter-printf)
-[![pypi][pypi]](https://pypi.org/project/tree-sitter-printf/)
+[![CI](https://github.com/grammar-grove/tree-sitter-printf/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-printf/actions/workflows/ci.yml)
 
-Injectable grammar for printf formats.
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for printf format strings, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-## References
+## Origin
 
-* [printf(3)](https://manned.org/printf.3)
-* [Format specification syntax](https://learn.microsoft.com/en-us/cpp/c-runtime-library/format-specification-syntax-printf-and-wprintf-functions)
-* [fmt package](https://pkg.go.dev/fmt)
+Forked from [tree-sitter-grammars/tree-sitter-printf](https://github.com/tree-sitter-grammars/tree-sitter-printf) and detached from its fork network.
+Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced
+commit.
 
-## Editors
+## Scope
 
-- [x] Neovim
-- [ ] Helix
-- [ ] Emacs
-- [ ] Zed
+An injectable grammar for `printf` format strings: `%%`, flags, width, precision, the C, Microsoft and Go length
+modifiers and a one-letter conversion, including Go's `%v`, `%q` and `%w`.
 
-[ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter-grammars/tree-sitter-printf/ci.yml?logo=github&label=CI
-[discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
-[matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
-[npm]: https://img.shields.io/npm/v/tree-sitter-printf?logo=npm
-[crates]: https://img.shields.io/crates/v/tree-sitter-printf?logo=rust
-[pypi]: https://img.shields.io/pypi/v/tree-sitter-printf?logo=pypi&logoColor=ffd242
+## Limitations
+
+- POSIX positional arguments (`%1$s`), Go argument indexes (`%[1]d`) and named conversions (`%(name)s`) are errors.
+- A lone `%` is an error.
+
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[ISC](LICENSE-ISC) for the upstream grammar, with its authors' copyright retained; [MIT](LICENSE) for Grammar Grove's
+changes.

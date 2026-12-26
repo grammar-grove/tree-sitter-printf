@@ -69,3 +69,33 @@ Standalone w verb and wide-character size modifiers
   (format (flags) (width) (type))
   (format (width) (size) (type))
   (format (type)))
+
+================================================================================
+Several flags
+================================================================================
+
+%+-5d %#-8x %- 05.2f %-010d %I64d
+
+--------------------------------------------------------------------------------
+
+(format_string
+  (format
+    (flags)
+    (width)
+    (type))
+  (format
+    (flags)
+    (width)
+    (type))
+  (format
+    (flags)
+    (width)
+    (precision)
+    (type))
+  (format
+    (flags)
+    (width)
+    (type))
+  (format
+    (size)
+    (type)))
